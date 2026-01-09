@@ -1,0 +1,1163 @@
+/********** Template CSS **********/
+html {
+    scroll-behavior: smooth;
+}
+
+:root {
+    --primary: #2563EB;
+    --secondary: #FBA504;
+    --light: #F6F4F9;
+    --dark: #04000B;
+}
+
+/* Typography - base styles for a more professional, aesthetic appearance */
+body {
+    font-family: 'Heebo', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-size: 16px; /* comfortable reading size */
+    line-height: 1.65;
+    color: #374151; /* neutral dark gray for better legibility */
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+p {
+    font-size: 15px;
+    color: #6b7280; /* softer body copy color */
+    margin-bottom: 1.15rem;
+}
+
+small,
+.small {
+    font-size: 13px;
+    color: #6b7280;
+}
+
+/* Headings: keep strong hierarchy but slightly reduce large jumps */
+h1 { font-size: 44px; line-height: 1.15; }
+h2 { font-size: 32px; }
+h3 { font-size: 22px; }
+
+.center {
+    text-align: center;
+}
+
+/*** Spinner ***/
+#spinner {
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity .5s ease-out, visibility 0s linear .5s;
+    z-index: 99999;
+}
+
+#spinner.show {
+    transition: opacity .5s ease-out, visibility 0s linear 0s;
+    visibility: visible;
+    opacity: 1;
+}
+
+.back-to-top {
+    position: fixed;
+    display: none;
+    right: 45px;
+    bottom: 45px;
+    z-index: 99;
+    border-radius: 50% !important;
+    width: 50px;
+    height: 50px;
+}
+
+
+/*** Heading ***/
+h1,
+h2,
+.fw-bold {
+    font-weight: 700 !important;
+}
+
+h3,
+h4,
+.fw-semi-bold {
+    font-weight: 600 !important;
+}
+
+h5,
+h6,
+.fw-medium {
+    font-weight: 500 !important;
+}
+
+
+/*** Button ***/
+.btn {
+    font-weight: 500;
+    transition: .5s;
+    border-radius: 0;
+}
+
+.btn:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    transform: translateY(-2px);
+}
+
+.btn-square {
+    width: 38px;
+    height: 38px;
+}
+
+.btn-sm-square {
+    width: 32px;
+    height: 32px;
+}
+
+.btn-lg-square {
+    width: 48px;
+    height: 48px;
+}
+
+.btn-square,
+.btn-sm-square,
+.btn-lg-square {
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: normal;
+    border-radius: 0;
+}
+
+
+/*** Navbar ***/
+.navbar .dropdown-toggle::after {
+    border: none;
+    content: "\f067";
+    font-family: "Font Awesome 5 Free";
+    font-size: 10px;
+    font-weight: bold;
+    vertical-align: middle;
+    margin-left: 8px;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    position: relative;
+    display: inline-block;
+    margin-right: 25px;
+    padding: 24px 0;
+    font-family: 'Jost', sans-serif;
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--light) !important;
+    outline: none;
+    transition: color .25s ease, transform .25s ease;
+}
+
+.sticky-top.navbar-light .navbar-nav .nav-link {
+    padding: 14px 0;
+    color: var(--dark) !important;
+}
+
+.navbar-light .navbar-nav .nav-link:hover,
+.navbar-light .navbar-nav .nav-link.active {
+    color: var(--secondary) !important;
+}
+
+/* Modern centered underline using scale transform so it stays close to the text */
+.navbar-light .navbar-nav .nav-link::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%) scaleX(0);
+    transform-origin: center;
+    bottom: 8px; /* keeps the line close to the text instead of the navbar base */
+    width: 60%; /* relative width for a subtle modern look */
+    height: 3px;
+    background-color: var(--secondary);
+    border-radius: 3px;
+    transition: transform 0.25s ease;
+}
+
+.navbar-light .navbar-nav .nav-link.active::after,
+.navbar-light .navbar-nav .nav-link:hover::after {
+    transform: translateX(-50%) scaleX(1);
+}
+
+.sticky-top.navbar-light .navbar-nav .nav-link::after {
+    bottom: 6px;
+}
+
+.navbar-light .navbar-brand h1 {
+    color: #FFFFFF;
+}
+
+.navbar-light .navbar-brand img {
+    max-height: 60px;
+    transition: .5s;
+}
+
+.sticky-top.navbar-light .navbar-brand img {
+    max-height: 45px;
+}
+
+@media (max-width: 991.98px) {
+    .sticky-top.navbar-light {
+        position: relative;
+        background: #FFFFFF;
+    }
+
+    .navbar-light .navbar-collapse {
+        margin-top: 15px;
+        border-top: 1px solid #DDDDDD;
+    }
+
+    .navbar-light .navbar-nav .nav-link,
+    .sticky-top.navbar-light .navbar-nav .nav-link {
+        padding: 10px 0;
+        margin-left: 0;
+        color: var(--dark) !important;
+    }
+
+    .navbar-light .navbar-brand h1 {
+        color: var(--primary);
+    }
+
+    .navbar-light .navbar-brand img {
+        max-height: 45px;
+    }
+}
+
+@media (min-width: 992px) {
+    .navbar-light {
+        position: absolute;
+        width: 100%;
+        top: 0;
+        left: 0;
+        border-bottom: 1px solid rgba(256, 256, 256, .1);
+        z-index: 999;
+        background: transparent;
+        transition: background-color 0.3s ease, border-bottom-color 0.3s ease;
+    }
+    
+    .sticky-top.navbar-light {
+        position: fixed;
+        background: #FFFFFF !important;
+        border-bottom: 1px solid rgba(0, 0, 0, .1);
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        transition: background-color 0.3s ease, border-bottom-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .sticky-top.navbar-light .navbar-brand h1 {
+        color: var(--primary);
+    }
+
+    .navbar-light .navbar-nav .nav-item .dropdown-menu {
+        display: block;
+        border: none;
+        margin-top: 0;
+        top: 150%;
+        opacity: 0;
+        visibility: hidden;
+        transition: .5s;
+    }
+
+    .navbar-light .navbar-nav .nav-item:hover .dropdown-menu {
+        top: 100%;
+        visibility: visible;
+        transition: .5s;
+        opacity: 1;
+    }
+
+    .navbar-light .btn {
+        color: var(--dark);
+        background: #FFFFFF;
+    }
+
+    .sticky-top.navbar-light .btn {
+        color: var(--dark);
+        background: var(--secondary);
+    }
+}
+
+/* Header / Logo styles (default white, brand blue on scroll) */
+#site-header {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 16px 40px;
+    z-index: 1000;
+    transition: background 0.3s ease;
+}
+
+#site-header .logo-fill {
+    fill: #ffffff;
+    transition: fill 0.3s ease;
+}
+
+/* Ensure strokes are visible if the SVG uses stroke instead of fill */
+#site-header .logo-fill {
+    stroke: #ffffff;
+    transition: fill 0.3s ease, stroke 0.3s ease;
+}
+
+.logo-text {
+    font-size: 20px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.logo-text-small {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+#site-header.scrolled {
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+}
+
+#site-header.scrolled .logo-fill {
+    fill: #2563EB;
+}
+
+/* Also change stroke on scroll (covers logos that use stroke) */
+#site-header.scrolled .logo-fill {
+    stroke: var(--primary);
+}
+
+/* Increase logo size for better visibility */
+#site-header img#site-logo-img,
+#site-header svg.inline-logo {
+    max-height: 72px;
+    height: auto;
+    width: auto;
+}
+
+@media (max-width: 991.98px) {
+    #site-header img#site-logo-img,
+    #site-header svg.inline-logo {
+        max-height: 56px;
+    }
+}
+
+/*** Hero Header ***/
+.hero-header {
+    margin-bottom: 6rem;
+    padding: 18rem 0;
+    background:
+        url(../img/blob-top-left.png),
+        url(../img/blob-top-right.png),
+        url(../img/blob-bottom-left.png),
+        url(../img/blob-bottom-right.png),
+        url(../img/blob-center.png),
+        url(../img/bg-bottom.png);
+    background-position:
+        left 0px top 0px,
+        right 0px top 0px,
+        left 0px bottom 0px,
+        right 0px bottom 0px,
+        center center,
+        center bottom;
+    background-repeat: no-repeat;
+}
+
+@media (max-width: 991.98px) {
+    .hero-header {
+        padding: 6rem 0 9rem 0;
+    }
+}
+
+/* Layout tweaks: increase spacing between hero text and image */
+.hero-header .row.g-5 {
+    /* use gap for consistent spacing; allow wrapping on small screens */
+    gap: 2.5rem 3.5rem;
+}
+
+@media (min-width: 992px) {
+    /* keep hero columns on one row at desktop size to avoid the image dropping below text */
+    .hero-header .row.g-5 {
+        flex-wrap: nowrap;
+        gap: 3.5rem 3.5rem;
+        align-items: center;
+    }
+
+    /* ensure the right column (image) centers vertically */
+    .hero-header .row.g-5 > .col-lg-6:last-child {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* limit hero image width so it doesn't force wrapping */
+    .hero-header .row.g-5 > .col-lg-6:last-child img {
+        max-width: 520px;
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+
+/* Make hero buttons normal-sized (override large utility padding) */
+.hero-header .btn {
+    padding: 0.7rem 1.3rem !important;
+    font-size: 0.95rem !important;
+    line-height: 1.2 !important;
+}
+
+@media (max-width: 991.98px) {
+    .hero-header .row.g-5 { gap: 1.5rem 2rem; }
+    .hero-header .btn { padding: 0.6rem 1rem !important; }
+}
+
+/* About section: compact button and theme hover */
+#about .btn {
+    padding: 0.38rem 0.9rem !important;
+    font-size: 0.95rem !important;
+    border-radius: 0;
+    display: inline-block;
+    max-width: 180px;
+    width: auto;
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+#about .btn:hover,
+#about .btn:focus {
+    background-color: var(--secondary) !important;
+    border-color: var(--secondary) !important;
+    color: var(--dark) !important;
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+    transform: translateY(-2px);
+}
+
+/* Floating animation for hero image to attract attention */
+@keyframes heroFloat {
+    0% {
+        transform: translateY(0) translateX(0) scale(1);
+    }
+    50% {
+        transform: translateY(-18px) translateX(6px) scale(1.01);
+    }
+    100% {
+        transform: translateY(0) translateX(0) scale(1);
+    }
+}
+
+.hero-float {
+    will-change: transform;
+    animation: heroFloat 6s ease-in-out infinite;
+    /* slight shadow to lift visually */
+    transition: box-shadow 0.3s ease;
+}
+
+/* Reduce movement on small screens */
+@media (max-width: 991.98px) {
+    .hero-float {
+        animation-duration: 5s;
+        animation-name: heroFloat;
+    }
+    @keyframes heroFloat {
+        0% { transform: translateY(0) scale(1); }
+        50% { transform: translateY(-8px) scale(1.005); }
+        100% { transform: translateY(0) scale(1); }
+    }
+}
+
+
+/*** Section Title ***/
+.section-title {
+    position: relative;
+    display: flex;
+    align-items: center;
+    font-weight: 500;
+    text-transform: uppercase;
+}
+
+.section-title span:first-child,
+.section-title span:last-child {
+    position: relative;
+    display: inline-block;
+    margin-right: 30px;
+    width: 30px;
+    height: 2px;
+}
+
+.section-title span:last-child {
+    margin-right: 0;
+    margin-left: 30px;
+}
+
+.section-title span:first-child::after,
+.section-title span:last-child::after {
+    position: absolute;
+    content: "";
+    width: 15px;
+    height: 2px;
+    top: 0;
+    right: -20px;
+}
+
+.section-title span:last-child::after {
+    right: auto;
+    left: -20px;
+}
+
+.section-title.text-primary span:first-child,
+.section-title.text-primary span:last-child,
+.section-title.text-primary span:first-child::after,
+.section-title.text-primary span:last-child::after {
+    background: var(--primary);
+}
+
+.section-title.text-secondary span:first-child,
+.section-title.text-secondary span:last-child,
+.section-title.text-secondary span:first-child::after,
+.section-title.text-secondary span:last-child::after {
+    background: var(--secondary);
+}
+
+.section-title.text-white span:first-child,
+.section-title.text-white span:last-child,
+.section-title.text-white span:first-child::after,
+.section-title.text-white span:last-child::after {
+    background: #FFFFFF;
+}
+
+/*** About ***/
+.progress {
+    height: 5px;
+}
+
+.progress .progress-bar {
+    width: 0px;
+    transition: 3s;
+}
+
+
+/*** Fact ***/
+.fact {
+    margin: 6rem 0;
+    background:
+        url(../img/blob-top-left.png),
+        url(../img/blob-top-right.png),
+        url(../img/blob-bottom-left.png),
+        url(../img/blob-bottom-right.png),
+        url(../img/blob-center.png);
+    background-position:
+        left 0px top 0px,
+        right 0px top 0px,
+        left 0px bottom 0px,
+        right 0px bottom 0px,
+        center center;
+    background-repeat: no-repeat;
+}
+
+
+/*** Service ***/
+.service-item {
+    position: relative;
+    padding: 45px 30px;
+    background: var(--light);
+    overflow: hidden;
+    transition: .5s;
+}
+
+.service-item:hover {
+    margin-top: -15px;
+    padding-bottom: 60px;
+    background: var(--primary);
+}
+
+.service-item .service-icon {
+    margin: 0 auto 20px auto;
+    width: 100px;
+    height: 100px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary); /* icon glyph is theme blue by default */
+    background: transparent; /* remove blob image background */
+    font-size: 28px; /* ensure icon is visible */
+    transition: color .18s ease, transform .18s ease;
+}
+
+.service-item:hover .service-icon {
+    color: var(--secondary); /* icon becomes theme yellow on card hover */
+    transform: translateY(-6px);
+}
+
+.service-item h5,
+.service-item p {
+    transition: .5s;
+}
+
+.service-item:hover h5,
+.service-item:hover p {
+    color: #FFFFFF;
+}
+
+/* Hover: make icon theme yellow and headings/text white for contrast */
+.service-item:hover .service-icon {
+    color: var(--secondary) !important;
+}
+.service-item:hover p,
+.service-item:hover h5 {
+    color: #FFFFFF !important;
+}
+
+/* About section improvements: matching text and image proportions, cleaner layout */
+.about-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+}
+
+.about-content h1 {
+    margin-bottom: .75rem;
+    color: #0f172a; /* darker heading for contrast */
+}
+
+.about-content p {
+    margin-bottom: 0.9rem;
+}
+
+.about-image {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+}
+
+.about-image img {
+    width: 100%;
+        max-height: 420px; /* keeps image visually balanced with copy */
+    object-fit: cover;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(2,6,23,0.08);
+}
+
+/* Improved About section: more balanced typography & spacing */
+.about {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+.about-content {
+    max-width: 680px;
+    padding-right: 2rem;
+}
+
+.about-content h1 {
+    font-size: 36px;
+    line-height: 1.12;
+    letter-spacing: -0.2px;
+    margin-bottom: 0.9rem;
+}
+
+.about-content p {
+    font-size: 15px;
+    color: #475569;
+    margin-bottom: 1rem;
+}
+
+/* Make the about image larger and more prominent */
+.about-image img {
+    max-height: 520px;
+    border-radius: 14px;
+    box-shadow: 0 18px 40px rgba(2,6,23,0.08);
+    transition: transform .45s ease, box-shadow .3s ease;
+}
+
+.about-image img:hover {
+    transform: translateY(-6px) scale(1.01);
+    box-shadow: 0 26px 60px rgba(2,6,23,0.12);
+}
+
+@media (max-width: 991.98px) {
+    .about-content {
+        max-width: 100%;
+        padding-right: 0;
+        padding-top: 0.6rem;
+    }
+
+    .about-content h1 { font-size: 28px; }
+    .about-content p { font-size: 15px; }
+
+    .about-image img {
+        max-height: 360px;
+        margin-top: 1rem;
+    }
+}
+
+/* Contact: place contact blocks on one row on wide screens, stack on small */
+#contact .h-100 {
+    display: flex;
+    gap: 1.5rem;
+    align-items: flex-start;
+    flex-wrap: wrap;
+}
+
+#contact .h-100 > .d-inline-flex {
+    flex: 1 1 calc(33.333% - 1rem);
+    min-width: 220px;
+    margin-bottom: 0.75rem;
+}
+
+@media (max-width: 991.98px) {
+    #contact .h-100 { display: block; }
+    #contact .h-100 > .d-inline-flex { display: inline-flex; width: 100%; }
+}
+
+/* Contact details spacing and block styling */
+.contact-details { gap: 2.25rem; }
+.contact-block { display: inline-flex; flex-direction: column; align-items: center; min-width: 160px; }
+.contact-block h5 { margin-top: 0.6rem; margin-bottom: 0.2rem; }
+
+/* Contact form button hover -> theme yellow */
+#contact form button.btn:hover,
+#contact form button.btn:focus {
+    background-color: var(--secondary) !important;
+    border-color: var(--secondary) !important;
+    color: var(--dark) !important;
+}
+
+/* Footer: make address text (first footer column) white */
+.footer .col-md-6.col-lg-3:first-child p,
+.footer .col-md-6.col-lg-3:first-child a {
+    color: #FFFFFF !important;
+}
+
+/* WhatsApp floating button */
+.whatsapp-btn {
+    position: fixed;
+    right: 45px;
+    bottom: 110px;
+    z-index: 1100;
+    background: #25D366;
+    color: white;
+    width: 52px;
+    height: 52px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    box-shadow: 0 8px 28px rgba(2,6,23,0.18);
+    transition: transform .18s ease, box-shadow .18s ease;
+}
+.whatsapp-btn:hover { transform: translateY(-6px); box-shadow: 0 12px 36px rgba(2,6,23,0.22); }
+
+/* Fresh alternate About design: smaller text, bold image card */
+.about-fresh .about-content h1 {
+    font-size: 26px;
+    font-weight: 600;
+    color: #0b1220;
+}
+
+.about-fresh .about-content p {
+    font-size: 14px;
+    color: #556071;
+    max-width: 56ch; /* better measure for readability */
+}
+
+.about-fresh .about-row {
+    display: grid;
+    grid-template-columns: 1fr 460px;
+    gap: 2.5rem;
+    align-items: center;
+}
+
+.about-fresh .about-image {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.about-fresh .about-image::before {
+    content: '';
+    position: absolute;
+    left: -18px;
+    top: 12px;
+    width: 100%;
+    height: 88%;
+    background: linear-gradient(135deg, rgba(37,99,235,0.06), rgba(251,165,4,0.03));
+    border-radius: 18px;
+    box-shadow: 0 18px 40px rgba(2,6,23,0.06);
+    z-index: 0;
+    transform: rotate(-2deg);
+}
+
+.about-fresh .about-image img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 520px;
+    border-radius: 12px;
+    box-shadow: 0 22px 50px rgba(2,6,23,0.12);
+}
+
+@media (max-width: 991.98px) {
+    .about-fresh .about-row {
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+    }
+
+    .about-fresh .about-image::before { display: none; }
+    .about-fresh .about-image img { max-width: 100%; height: auto; }
+}
+
+@media (max-width: 991.98px) {
+    .about-image img {
+        max-height: 320px;
+    }
+
+    .about-content {
+        padding-top: 1rem;
+    }
+}
+
+/* Alternating section backgrounds for better visual separation */
+#services {
+    background-color: #eef6ff; /* match testimonial tint */
+}
+
+#services .container {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Apply About heading styles to subsequent main sections for consistent hierarchy */
+#services h1,
+#clients h1,
+#projects h1,
+#testimonial h1,
+#portfolio h1,
+#contact h1 {
+    font-size: 36px;
+    line-height: 1.12;
+    letter-spacing: -0.2px;
+    margin-bottom: 1rem;
+}
+
+@media (max-width: 991.98px) {
+    #services h1,
+    #clients h1,
+    #projects h1,
+    #testimonial h1,
+    #portfolio h1,
+    #contact h1 { font-size: 28px; }
+}
+
+/* Make Services typography match About section */
+#services h1 {
+    font-size: 36px;
+    line-height: 1.12;
+    margin-bottom: 1.25rem;
+}
+
+#services p {
+    font-size: 15px;
+    color: #475569;
+}
+
+#services .service-item h5 {
+    font-size: 18px;
+    margin-top: 0.6rem;
+}
+
+@media (max-width: 991.98px) {
+    #services h1 { font-size: 28px; }
+    #services p { font-size: 15px; }
+    #services .service-item h5 { font-size: 16px; }
+}
+
+#testimonial {
+    background-color: #eef6ff; /* subtle blue tint that pairs with primary color */
+}
+
+#testimonial .container {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Clients section: subtle tint to separate from adjacent sections */
+#clients {
+    background-color: #f8fafc; /* subtle cool tint */
+    border-top: 1px solid rgba(37,99,235,0.04);
+}
+
+#clients .container {
+    padding-top: 3rem;
+    padding-bottom: 3rem;
+}
+
+/* Contact should remain white for clear separation */
+#contact {
+    background-color: #FFFFFF;
+}
+
+/* Ensure testimonial cards contrast against the tinted background */
+#testimonial .testimonial-item {
+    background: #ffffff;
+    box-shadow: 0 6px 20px rgba(16, 24, 40, 0.06);
+}
+
+/* Reduce testimonial text size for better balance (force with specificity) */
+#testimonial .testimonial-item p,
+#testimonial .testimonial-item .fs-5 {
+    font-size: 14px !important;
+    line-height: 1.6 !important;
+    color: #475569 !important;
+}
+
+@media (max-width: 576px) {
+    #testimonial .testimonial-item p,
+    #testimonial .testimonial-item .fs-5 {
+        font-size: 13px !important;
+    }
+}
+
+/* Clients carousel styling */
+.clients-carousel .item {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px 10px;
+}
+.clients-carousel .item img {
+    max-height: 60px;
+    opacity: 0.95;
+    filter: grayscale(0.05);
+    transition: transform .25s ease, opacity .25s ease;
+}
+.clients-carousel .item img:hover {
+    transform: translateY(-4px);
+    opacity: 1;
+}
+
+/* Ensure section-title centers when inside a text-center wrapper */
+.text-center .section-title {
+    justify-content: center;
+}
+
+/* Make client logos grayscale and colorize on hover */
+.clients-carousel .item img {
+    filter: grayscale(100%);
+    opacity: 0.7;
+    transition: filter .28s ease, opacity .28s ease, transform .28s ease;
+}
+.clients-carousel .item:hover img {
+    filter: none;
+    opacity: 1;
+    transform: translateY(-6px) scale(1.02);
+}
+
+.service-item a.btn {
+    position: absolute;
+    bottom: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--primary);
+    background: #FFFFFF;
+    border-radius: 40px 40px 0 0;
+    transition: .5s;
+    z-index: 1;
+}
+
+.service-item a.btn:hover {
+    color: var(--dark);
+    background: var(--secondary);
+}
+
+.service-item:hover a.btn {
+    bottom: 0;
+}
+
+
+/*** Project Portfolio ***/
+#portfolio-flters li {
+    display: inline-block;
+    font-weight: 500;
+    color: var(--dark);
+    cursor: pointer;
+    transition: .5s;
+    border-bottom: 2px solid transparent;
+}
+
+#portfolio-flters li:hover,
+#portfolio-flters li.active {
+    color: var(--primary);
+    border-color: var(--primary);
+}
+
+.portfolio-item img {
+    transition: .5s;
+}
+
+.portfolio-item:hover img {
+    transform: scale(1.1);
+}
+
+.portfolio-item .portfolio-overlay {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    background: rgba(37, 99, 235, .9);
+    transition: .5s;
+    opacity: 0;
+}
+
+.portfolio-item:hover .portfolio-overlay {
+    opacity: 1;
+}
+
+
+/*** Newsletter ***/
+.newsletter {
+    margin: 6rem 0;
+    background:
+        url(../img/blob-top-left.png),
+        url(../img/blob-top-right.png),
+        url(../img/blob-bottom-left.png),
+        url(../img/blob-bottom-right.png),
+        url(../img/blob-center.png);
+    background-position:
+        left 0px top 0px,
+        right 0px top 0px,
+        left 0px bottom 0px,
+        right 0px bottom 0px,
+        center center;
+    background-repeat: no-repeat;
+}
+
+
+/*** Testimonial ***/
+.testimonial-carousel .testimonial-item {
+    padding: 0 30px 30px 30px;
+}
+
+.testimonial-carousel .owl-nav {
+    display: flex;
+    justify-content: center;
+}
+
+.testimonial-carousel .owl-nav .owl-prev,
+.testimonial-carousel .owl-nav .owl-next {
+    margin: 0 12px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--primary);
+    background: var(--light);
+    border-radius: 60px;
+    font-size: 22px;
+    transition: .5s;
+}
+
+.testimonial-carousel .owl-nav .owl-prev:hover,
+.testimonial-carousel .owl-nav .owl-next:hover {
+    color: #FFFFFF;
+    background: var(--primary);
+    box-shadow: 0 0 10px rgba(0, 0, 0, .5);
+}
+
+
+/*** Team ***/
+.team-item .btn {
+    color: var(--primary);
+    background: #FFFFFF;
+}
+
+.team-item .btn:hover {
+    color: #FFFFFF;
+    background: var(--primary);
+}
+
+
+/*** Footer ***/
+.footer {
+    margin-top: 6rem;
+    padding-top: 9rem;
+    background:
+        url(../img/bg-top.png),
+        url(../img/map.png);
+    background-position:
+        center top,
+        center center;
+    background-repeat: no-repeat;
+}
+
+.footer .btn.btn-social {
+    margin-right: 5px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--light);
+    border: 1px solid rgba(256, 256, 256, .1);
+    border-radius: 40px;
+    transition: .3s;
+}
+
+.footer .btn.btn-social:hover {
+    color: var(--primary);
+}
+
+.footer .btn.btn-link {
+    display: block;
+    margin-bottom: 10px;
+    padding: 0;
+    text-align: left;
+    color: var(--light);
+    font-weight: normal;
+    transition: .3s;
+}
+
+.footer .btn.btn-link::before {
+    position: relative;
+    content: "\f105";
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+    margin-right: 10px;
+}
+
+.footer .btn.btn-link:hover {
+    letter-spacing: 1px;
+    box-shadow: none;
+    color: var(--secondary);
+}
+
+.footer .copyright {
+    padding: 25px 0;
+    font-size: 14px;
+    border-top: 1px solid rgba(256, 256, 256, .1);
+}
+
+.footer .copyright a {
+    color: var(--light);
+}
+
+.footer .footer-menu a {
+    margin-right: 15px;
+    padding-right: 15px;
+    border-right: 1px solid rgba(255, 255, 255, .1);
+}
+
+.footer .footer-menu a:last-child {
+    margin-right: 0;
+    padding-right: 0;
+    border-right: none;
+}
+
+.footer .copyright a:hover,
+.footer .footer-menu a:hover {
+    color: var(--secondary);
+}
